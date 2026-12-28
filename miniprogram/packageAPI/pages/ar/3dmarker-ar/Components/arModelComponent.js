@@ -346,13 +346,11 @@ Component({
         title: '文件上传中……',
       })
 
-      const second = (new Date()).getSeconds()
-
-      // 组成规则 第一位随机数（1 / 2）第二位是秒的个位
-      const id = Math.ceil(Math.random() * 2) * 10 + second % 10
+      // 同一毫秒可能有多个用户上传，原视频单独存放以便按前缀清理。
+      const id = `${Date.now()}_${Math.random().toString(36).slice(2)}`
 
       wx.cloud.uploadFile({
-        cloudPath: `3dmarker/arVideo${id}.mp4`,
+        cloudPath: `3dmarker/videos/${id}.mp4`,
         filePath: res.tempFiles[0].tempFilePath, // 文件路径
         config: {
           env: config.envId
